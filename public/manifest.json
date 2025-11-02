@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Insurance Quote",
+  "name": "Insurance Quote Calculator - Multi-Step Wizard",
   "icons": [
     {
       "src": "favicon.ico",

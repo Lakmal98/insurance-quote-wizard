@@ -1,46 +1,83 @@
-# Getting Started with Create React App
+# Insurance Quote Calculator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A multi-step form wizard for calculating insurance premiums with real-time validation and price updates.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Smart Form Flow**: 4-step wizard with conditional questions based on your answers
+- **Live Validation**: Instant feedback with both sync and async validation
+- **Real-Time Pricing**: See your premium update as you fill out the form
+- **Undo/Redo**: Made a mistake? Just hit Cmd+Z (or Ctrl+Z on Windows)
+- **Auto-Save**: Your progress is saved automatically
+- **Mobile Friendly**: Works great on all screen sizes
 
-### `npm start`
+## What Makes It Interesting
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+This isn't just another form. It uses some cool React patterns:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Zustand** for state management (cleaner than Redux)
+- **Zod** for type-safe validation
+- **Custom hooks** for the wizard logic and undo/redo
+- **Animated price updates** that count up/down smoothly
+- **Virtualized selects** for the 60+ occupation options
+- **Memoization** so it stays fast even with complex calculations
 
-### `npm test`
+## Pricing Logic
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The calculator considers:
+- Your age (young drivers and seniors pay more)
+- Coverage type (basic, standard, premium, comprehensive)
+- Coverage amount
+- Number of vehicles (multi-vehicle discount)
+- Occupation (firefighters and pilots pay more, teachers and engineers get discounts)
+- Location (based on zip code)
+- Multiple properties (bundle discount)
 
-### `npm run build`
+Base premium starts at LKR 50,000 and adjusts from there.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+├── components/     # Form fields, wizard steps, progress bar, quote display
+├── hooks/          # useWizard and useUndoRedo
+├── store/          # Zustand store with all the form state
+├── utils/          # Price calculator, validation schemas, helpers
+└── types/          # TypeScript interfaces
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Quick Start
 
-### `npm run eject`
+```bash
+npm install
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Opens at http://localhost:3000
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tech Stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+- React 19
+- TypeScript
+- Zustand (state)
+- Zod (validation)
+- date-fns (dates)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## How It Works
 
-## Learn More
+1. Fill out your personal info (name, birthday, occupation)
+2. Choose your coverage details
+3. Add any additional info (optional step if you selected coverage)
+4. Review and see your final quote
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The form validates as you type, shows you errors inline, and calculates your price in real-time. You can jump back to any completed step or undo your changes.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Cool Implementation Details
+
+**Validation**: Uses Zod schemas for type safety. Async validators (like zip code lookup) are debounced to avoid hammering the "API". Cross-field validation ensures dates make sense and coverage amounts match your selected tier.
+
+**Undo/Redo**: Maintains a history of up to 50 states. Works with keyboard shortcuts and integrates smoothly with the form state.
+
+**Performance**: Components are memoized, calculations only run when needed, and the occupation dropdown uses virtualization so it doesn't render all 60 options at once.
+
+**Price Calculation**: Considers 10+ factors and animates the price changes with a smooth counting effect.
